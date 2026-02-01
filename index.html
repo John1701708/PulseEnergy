@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Energy - Compare & Save on Electricity & Gas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003B5C;
+            --primary-light: #005A8C;
+            --accent: #00A651;
+            --accent-light: #00C261;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --bg: #ffffff;
+            --bg-alt: #f5f7fa;
+            --border: #e1e8ed;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,166,81,0.3);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 101;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            padding: 2rem;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            flex-direction: column;
+            animation: slideIn 0.3s ease;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-nav-backdrop.active {
+            display: block;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: block;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--text);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,166,81,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .zip-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+        }
+
+        .zip-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .zip-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .zip-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0,59,92,0.1);
+        }
+
+        .zip-input.error {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 4px 6px rgba(0,59,92,0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,59,92,0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .zip-note {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            opacity: 0.7;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 5rem 2rem;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Plans Section */
+        .utility-banner {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .utility-banner strong {
+            color: var(--accent-light);
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .plan-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .electricity-icon {
+            background: #e3f2fd;
+        }
+
+        .gas-icon {
+            background: #fff3e0;
+        }
+
+        .plan-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent), var(--shadow-lg);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-bottom-left-radius: 12px;
+        }
+
+        .plan-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-type {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .plan-rate {
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .price-unit {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-check {
+            color: var(--accent);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .btn-enroll {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-enroll:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,166,81,0.3);
+        }
+
+        /* Enrollment Form */
+        .enrollment-section {
+            background: var(--bg-alt);
+            min-height: calc(100vh - 80px);
+        }
+
+        .enrollment-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .selected-plan-info {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0,59,92,0.1);
+        }
+
+        input:disabled {
+            background: var(--bg-alt);
+            color: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1.125rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Confirmation */
+        .confirmation {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 2rem;
+        }
+
+        .confirmation h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-details {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Static Pages */
+        .static-page {
+            background: var(--bg-alt);
+            min-height: calc(100vh - 80px);
+        }
+
+        .static-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+        }
+
+        .static-content h1 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .static-content h3 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .static-content p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Support Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-alt);
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .zip-input-group {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links { display: none !important; }
+            .nav-cta { display: none; }
+            .mobile-menu { display: flex !important; }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .static-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .enrollment-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success message in modal */
+        .success-message {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <div class="logo-icon">⚡</div>
+                Pulse Energy
+            </a>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('about')">About Us</a></li>
+                <li><a onclick="showSection('how-it-works')">How It Works</a></li>
+                <li><a onclick="showSection('faqs')">FAQs</a></li>
+                <li><a onclick="openSupport()">Support</a></li>
+            </ul>
+            <button class="nav-cta" onclick="scrollToZip()">Check Rates</button>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-nav-backdrop" id="mobileBackdrop" onclick="closeMobileMenu()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo" style="font-size: 1.25rem;">
+                <div class="logo-icon" style="width: 32px; height: 32px; font-size: 1rem;">⚡</div>
+                Pulse Energy
+            </div>
+            <button class="mobile-nav-close" onclick="closeMobileMenu()">✕</button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a onclick="navigateMobile('home')">Home</a></li>
+            <li><a onclick="navigateMobile('about')">About Us</a></li>
+            <li><a onclick="navigateMobile('how-it-works')">How It Works</a></li>
+            <li><a onclick="navigateMobile('faqs')">FAQs</a></li>
+            <li><a onclick="openSupport(); closeMobileMenu();">Support</a></li>
+            <li><a onclick="scrollToZip(); closeMobileMenu();" style="color: var(--accent);">Check Rates →</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Section -->
+    <div id="home-section" class="section active">
+        <section class="hero">
+            <div class="hero-container">
+                <h1>Enter Your ZIP Code to See Available Energy Plans</h1>
+                <p class="hero-subtitle">Electricity & Gas plans customized for your area</p>
+                
+                <div class="zip-container">
+                    <div class="zip-input-group">
+                        <input type="text" id="zipInput" class="zip-input" placeholder="ZIP Code" maxlength="5" pattern="[0-9]*" inputmode="numeric">
+                        <button class="btn-primary" onclick="checkZipCode()">Check Availability</button>
+                    </div>
+                    <p class="zip-note">Check your area for the best energy plans available near you.</p>
+                    <p class="error-message" id="zipError">Please enter a valid ZIP code from our service area.</p>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <span>🔒</span> SSL Secured
+                    </div>
+                    <div class="trust-badge">
+                        <span>✓</span> BBB Accredited
+                    </div>
+                    <div class="trust-badge">
+                        <span>★</span> Top Rated Service
+                    </div>
+                    <div class="trust-badge">
+                        <span>⚡</span> Quick Switch
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--bg-alt); display: block;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose Pulse Energy?</h2>
+                    <p>We help thousands of customers find the perfect energy plan for their home</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Compare Plans</h3>
+                        <p>Enter your ZIP code to instantly see all available electricity and gas plans in your area.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Choose Savings</h3>
+                        <p>Select from fixed-rate, variable-rate, or green energy plans tailored to your usage.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Enroll Online</h3>
+                        <p>Complete your enrollment in minutes. We handle the switch with your utility company at no cost.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Plans Section -->
+    <div id="plans-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available Plans in Your Area</h2>
+                <p>Choose from our competitive electricity and gas plans</p>
+            </div>
+
+            <div class="utility-banner" id="utilityBanner">
+                Your local utility provider is <strong id="utilityName">Local Utility</strong>. 
+                You will continue to receive your bill from them while we supply your energy.
+            </div>
+
+            <div class="plans-container">
+                <div class="plan-category">
+                    <h3 class="category-title">
+                        <span class="category-icon electricity-icon">⚡</span>
+                        Electricity Plans
+                    </h3>
+                    <div class="plans-grid" id="electricityPlans">
+                        <!-- Plans inserted by JS -->
+                    </div>
+                </div>
+
+                <div class="plan-category">
+                    <h3 class="category-title">
+                        <span class="category-icon gas-icon">🔥</span>
+                        Natural Gas Plans
+                    </h3>
+                    <div class="plans-grid" id="gasPlans">
+                        <!-- Plans inserted by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Section -->
+    <div id="enrollment-section" class="section enrollment-section">
+        <div class="enrollment-container">
+            <div id="enrollment-form-view">
+                <div class="form-header">
+                    <h2>Complete Your Enrollment</h2>
+                    <p>You're almost done! Fill in your details below.</p>
+                </div>
+
+                <div class="selected-plan-info">
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.25rem;">Selected Plan</div>
+                        <div style="font-size: 1.25rem; font-weight: 700;" id="selectedPlanName">--</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;" id="selectedPlanType">--</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 2rem; font-weight: 800;" id="selectedPlanRate">--</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;" id="enrollPriceUnit">per kWh</div>
+                    </div>
+                </div>
+
+                <form id="enrollmentForm" onsubmit="handleEnrollment(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span class="required">*</span></label>
+                            <input type="text" name="firstName" required placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name <span class="required">*</span></label>
+                            <input type="text" name="lastName" required placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Address <span class="required">*</span></label>
+                        <input type="text" name="address" required placeholder="123 Main Street">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City <span class="required">*</span></label>
+                            <input type="text" name="city" required placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <label>ZIP Code <span class="required">*</span></label>
+                            <input type="text" id="enrollZip" name="zipCode" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address <span class="required">*</span></label>
+                            <input type="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number <span class="required">*</span></label>
+                            <input type="tel" name="phone" required placeholder="(555) 123-4567" pattern="[\(]?\d{3}[\)]?\s?[-.]?\s?\d{3}[-.]?\s?\d{4}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Utility Account Number <span class="required">*</span></label>
+                        <input type="text" name="accountNumber" required placeholder="Enter your utility account number">
+                        <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Found on your current utility bill</p>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="enrollSubmitBtn">
+                        Complete Enrollment
+                    </button>
+                </form>
+            </div>
+
+            <div id="confirmation-view" class="confirmation hidden">
+                <div class="confirmation-icon">✓</div>
+                <h2>Enrollment Successful!</h2>
+                <p>Thank you for choosing Pulse Energy. Your enrollment has been received.</p>
+                
+                <div class="confirmation-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Confirmation Number</span>
+                        <span class="detail-value" id="confNumber">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Plan</span>
+                        <span class="detail-value" id="confPlan">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Rate</span>
+                        <span class="detail-value" id="confRate">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Service Address</span>
+                        <span class="detail-value" id="confAddress">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Expected Start Date</span>
+                        <span class="detail-value" id="confDate">--</span>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-light); margin-top: 1.5rem;">
+                    A confirmation email has been sent with your enrollment details. 
+                    You will continue to receive one bill from your utility company.
+                </p>
+                
+                <button class="btn-primary" style="margin-top: 2rem;" onclick="resetApp()">Return to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us -->
+    <div id="about-section" class="section static-page">
+        <div class="container">
+            <div class="static-content">
+                <h1>About Pulse Energy</h1>
+                <p>Pulse Energy is a leading retail energy supplier dedicated to providing customers with competitive electricity and natural gas plans. Founded in 2010, we have served over 500,000 residential and commercial customers across the United States.</p>
+                
+                <h3>Our Mission</h3>
+                <p>We believe that choosing an energy supplier should be simple, transparent, and affordable. Our mission is to empower consumers with choice while delivering reliable service and competitive rates.</p>
+                
+                <h3>Why We're Different</h3>
+                <p>Unlike traditional utilities, we focus solely on energy supply, allowing us to offer innovative rate plans and green energy options. We work with your local utility to deliver energy through their existing infrastructure, ensuring reliability while you enjoy savings.</p>
+                
+                <h3>Our Commitment</h3>
+                <p>We are committed to transparency—no hidden fees, no surprises. Every plan clearly displays the rate, contract terms, and any applicable fees before you enroll. Our U.S.-based customer service team is available to answer your questions and help manage your account.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div id="how-section" class="section static-page">
+        <div class="container">
+            <div class="static-content">
+                <h1>How It Works</h1>
+                <p>Switching to Pulse Energy is easy and takes just minutes. Here's how the process works:</p>
+                
+                <div class="faq-item" style="margin-top: 2rem;">
+                    <h3>1. Enter Your ZIP Code</h3>
+                    <p>We instantly check which plans are available in your service area. Energy choice varies by location and local regulations, so we need to verify your service address first.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>2. Compare Available Plans</h3>
+                    <p>Choose between fixed-rate plans (price protection for 12 or 24 months), variable-rate plans (market-based pricing with no commitment), or renewable energy options where available.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>3. Enroll Online</h3>
+                    <p>Complete our secure enrollment form with your service address and contact information. We'll verify your identity with your utility company.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>4. We Notify Your Utility</h3>
+                    <p>Once approved, we notify your local utility company of your choice. Your utility will continue to deliver electricity or gas through their pipes and wires, read your meter, and handle outages.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>5. Receive One Bill</h3>
+                    <p>In most cases, you'll continue to receive a single bill from your utility company. Our supply charges will appear as a line item, making it simple to track your energy costs.</p>
+                </div>
+                
+                <div class="faq-item" style="border-bottom: none;">
+                    <h3>6. Start Saving</h3>
+                    <p>Your service with Pulse Energy will begin on your next meter read date or the date specified by your utility. There's no interruption to your service during the switch.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs -->
+    <div id="faqs-section" class="section static-page">
+        <div class="container">
+            <div class="static-content">
+                <h1>Frequently Asked Questions</h1>
+                
+                <div class="faq-item">
+                    <h3>Will my service be interrupted when I switch?</h3>
+                    <p>No. Your local utility company continues to deliver energy to your home through the same wires and pipes. The only change is the company supplying the energy. There is no physical change to your service, and no technician needs to visit your home.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Who do I call if the power goes out?</h3>
+                    <p>You should continue to call your local utility company for outages, emergencies, and service issues. They maintain the power lines and infrastructure. Pulse Energy handles the supply and billing questions only.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Are there any fees to switch?</h3>
+                    <p>Pulse Energy does not charge switching or enrollment fees. However, some utilities may charge a nominal fee for processing a supplier change (typically $5-$10). This varies by utility company and state regulations.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>What happens when my fixed-rate contract ends?</h3>
+                    <p>Before your contract expires, we'll send you renewal options. If you don't choose a new plan, you'll typically roll over to a variable-rate plan. You can switch plans or suppliers at any time without penalty with most utilities.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Is there a credit check?</h3>
+                    <p>For most residential customers, no credit check is required. For commercial accounts or certain high-usage residential plans, a soft credit check may be performed which does not affect your credit score.</p>
+                </div>
+                
+                <div class="faq-item" style="border-bottom: none;">
+                    <h3>How do I know if I'm eligible?</h3>
+                    <p>Enter your ZIP code on our homepage to check availability. Energy choice markets currently include parts of Ohio, Pennsylvania, New Jersey, Maryland, Illinois, Massachusetts, Michigan, New York, Delaware, and California.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div id="privacy-section" class="section static-page">
+        <div class="container">
+            <div class="static-content">
+                <h1>Privacy Policy</h1>
+                <p><strong>Last Updated: January 2024</strong></p>
+                
+                <h3>Information We Collect</h3>
+                <p>We collect information you provide directly to us, such as your name, address, email, phone number, and utility account information. We also collect usage data from your utility company to manage your account and billing.</p>
+                
+                <h3>How We Use Your Information</h3>
+                <p>We use your information to provide energy supply services, process payments, communicate with you about your account, and comply with legal requirements. We do not sell your personal information to third parties for marketing purposes.</p>
+                
+                <h3>Data Security</h3>
+                <p>We implement industry-standard security measures including SSL encryption, secure data storage, and access controls to protect your personal information.</p>
+                
+                <h3>Your Rights</h3>
+                <p>You have the right to access, correct, or delete your personal information. Contact our support team to exercise these rights or for any privacy-related questions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions -->
+    <div id="terms-section" class="section static-page">
+        <div class="container">
+            <div class="static-content">
+                <h1>Terms & Conditions</h1>
+                <p><strong>Service Agreement</strong></p>
+                
+                <h3>Enrollment</h3>
+                <p>By enrolling with Pulse Energy, you authorize us to become your competitive energy supplier. You confirm that you are the account holder or authorized to make changes to the utility account.</p>
+                
+                <h3>Billing</h3>
+                <p>You agree to pay all charges incurred under your selected plan. Rates are subject to applicable taxes and regulatory fees. Late payments may result in account termination or transfer back to your utility's default service.</p>
+                
+                <h3>Early Termination</h3>
+                <p>Fixed-rate plans may include an early termination fee if canceled before the contract end date. Variable-rate plans can typically be canceled at any time without penalty. Specific terms are disclosed at enrollment.</p>
+                
+                <h3>Limitation of Liability</h3>
+                <p>Pulse Energy supplies energy only. We are not liable for service interruptions, outages, or infrastructure issues maintained by your local utility company.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="supportModal" class="modal" onclick="closeModalOutside(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Contact Support</h2>
+                <button class="close-btn" onclick="closeSupport()">&times;</button>
+            </div>
+            
+            <div id="supportFormContainer">
+                <form id="supportForm" action="https://formspree.io/f/xjkpaewv" method="POST">
+                    <div class="form-group">
+                        <label>Your Name <span class="required">*</span></label>
+                        <input type="text" name="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Message <span class="required">*</span></label>
+                        <textarea name="message" rows="5" required placeholder="How can we help you today?"></textarea>
+                    </div>
+                    
+                    <input type="text" name="_gotcha" style="display:none">
+                    <input type="hidden" name="_subject" value="New support request from Pulse Energy website">
+                    
+                    <button type="submit" class="btn-submit" id="supportSubmitBtn">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <div id="supportSuccess" style="display: none;">
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.5rem;">Thank you!</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1.5rem;">Our support team will contact you shortly.</p>
+                    <button class="btn-primary" onclick="closeSupport()" style="padding: 0.75rem 2rem;">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Pulse Energy</h3>
+                <p style="color: rgba(255,255,255,0.8); line-height: 1.6;">
+                    Your trusted partner for competitive electricity and natural gas supply. Serving residential and commercial customers with transparent pricing and reliable service.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a onclick="showSection('home')">Home</a></li>
+                    <li><a onclick="showSection('about')">About Us</a></li>
+                    <li><a onclick="showSection('how-it-works')">How It Works</a></li>
+                    <li><a onclick="showSection('faqs')">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a onclick="showSection('privacy')">Privacy Policy</a></li>
+                    <li><a onclick="showSection('terms')">Terms & Conditions</a></li>
+                    <li><a onclick="openSupport()">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li style="color: rgba(255,255,255,0.8);">1-800-PULSE-01</li>
+                    <li style="color: rgba(255,255,255,0.8);">support@pulseenergy.example</li>
+                    <li style="color: rgba(255,255,255,0.8);">Mon-Fri 8AM-8PM EST</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pulse Energy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ZIP Code validation logic for specific states (OH, PA, DE, NJ, MD, IL, MA, CA, MI, NY)
+        const validZipRanges = [
+            { state: 'OH', ranges: [[43000, 45999]], utilities: ['AEP Ohio', 'Dayton Power & Light', 'Duke Energy Ohio', 'FirstEnergy'] },
+            { state: 'PA', ranges: [[15000, 19699]], utilities: ['PECO', 'PPL Electric', 'Duquesne Light', 'Met-Ed', 'Penelec'] },
+            { state: 'DE', ranges: [[19700, 19999]], utilities: ['Delmarva Power', 'Delaware Electric Cooperative'] },
+            { state: 'NJ', ranges: [[7000, 8999]], utilities: ['PSE&G', 'Jersey Central Power & Light', 'Atlantic City Electric', 'Rockland Electric'] },
+            { state: 'MD', ranges: [[20600, 21999]], utilities: ['Baltimore Gas & Electric', 'Pepco', 'Delmarva Power MD'] },
+            { state: 'IL', ranges: [[60000, 62999]], utilities: ['ComEd', 'Ameren Illinois', 'MidAmerican Energy'] },
+            { state: 'MA', ranges: [[1000, 2799]], utilities: ['Eversource', 'National Grid', 'Unitil'] },
+            { state: 'CA', ranges: [[90000, 96199]], utilities: ['PG&E', 'Southern California Edison', 'San Diego Gas & Electric', 'Los Angeles Department of Water and Power'] },
+            { state: 'MI', ranges: [[48000, 49999]], utilities: ['DTE Energy', 'Consumers Energy', 'Indiana Michigan Power'] },
+            { state: 'NY', ranges: [[10000, 14999], [6390, 6390]], utilities: ['Consolidated Edison', 'National Grid NY', 'NYSEG', 'Central Hudson'] }
+        ];
+
+        let currentZip = '';
+        let currentPlan = null;
+
+        function checkZipCode() {
+            const input = document.getElementById('zipInput');
+            const error = document.getElementById('zipError');
+            const zip = input.value.trim();
+            
+            // Basic validation
+            if (!/^\d{5}$/.test(zip)) {
+                showError('Please enter a valid 5-digit ZIP code');
+                return;
+            }
+
+            // Check if ZIP is in valid regions
+            const utilityInfo = getUtilityForZip(parseInt(zip));
+            
+            if (!utilityInfo) {
+                showError('Service is not available in your area yet. Please check back later.');
+                return;
+            }
+
+            // Success - show plans
+            error.style.display = 'none';
+            input.classList.remove('error');
+            currentZip = zip;
+            
+            // Set utility name
+            document.getElementById('utilityName').textContent = utilityInfo.utility;
+            
+            // Generate plans
+            generatePlans();
+            
+            // Show plans section
+            showSection('plans');
+            document.getElementById('enrollZip').value = zip;
+        }
+
+        function getUtilityForZip(zip) {
+            for (const region of validZipRanges) {
+                for (const range of region.ranges) {
+                    if (zip >= range[0] && zip <= range[1]) {
+                        // Pick a random utility from that state for demo
+                        const utility = region.utilities[Math.floor(Math.random() * region.utilities.length)];
+                        return { state: region.state, utility: utility };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function showError(msg) {
+            const input = document.getElementById('zipInput');
+            const error = document.getElementById('zipError');
+            input.classList.add('error');
+            error.textContent = msg;
+            error.style.display = 'block';
+        }
+
+        function generatePlans() {
+            const electricityContainer = document.getElementById('electricityPlans');
+            const gasContainer = document.getElementById('gasPlans');
+            
+            const electricityPlans = [
+                { name: 'Fixed Rate 12 Months', type: 'Fixed', rate: 8.9, term: '12 months', popular: false },
+                { name: 'Fixed Rate 24 Months', type: 'Fixed', rate: 8.5, term: '24 months', popular: true },
+                { name: 'Variable Rate Plan', type: 'Variable', rate: 9.2, term: 'No contract', popular: false }
+            ];
+            
+            const gasPlans = [
+                { name: 'Fixed Rate 12 Months', type: 'Fixed - Gas', rate: 0.89, unit: 'per therm', term: '12 months', popular: false },
+                { name: 'Fixed Rate 24 Months', type: 'Fixed - Gas', rate: 0.85, unit: 'per therm', term: '24 months', popular: true },
+                { name: 'Variable Rate Plan', type: 'Variable - Gas', rate: 0.92, unit: 'per therm', term: 'No contract', popular: false }
+            ];
+
+            electricityContainer.innerHTML = electricityPlans.map(plan => createPlanCard(plan, 'kWh')).join('');
+            gasContainer.innerHTML = gasPlans.map(plan => createPlanCard(plan, 'therm')).join('');
+        }
+
+        function createPlanCard(plan, unit) {
+            const featured = plan.popular ? 'featured' : '';
+            const badge = plan.popular ? '<div class="featured-badge">MOST POPULAR</div>' : '';
+            const priceDisplay = unit === 'therm' ? `$${plan.rate.toFixed(2)}` : `${plan.rate}¢`;
+            
+            return `
+                <div class="plan-card ${featured}">
+                    ${badge}
+                    <div class="plan-header">
+                        <div class="plan-name">${plan.name}</div>
+                        <div class="plan-type">${plan.type} • ${plan.term}</div>
+                    </div>
+                    <div class="plan-rate">
+                        <div class="price">${priceDisplay}</div>
+                        <div class="price-unit">per ${unit}</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><span class="feature-check">✓</span> Price protection included</li>
+                        <li><span class="feature-check">✓</span> No hidden fees</li>
+                        <li><span class="feature-check">✓</span> Easy online enrollment</li>
+                        <li><span class="feature-check">✓</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn-enroll" onclick="selectPlan('${plan.name}', '${plan.type}', '${priceDisplay}', '${unit}')">
+                        Enroll Now
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectPlan(name, type, rate, unit) {
+            try {
+                currentPlan = { name, type, rate, unit };
+                
+                // Update the enrollment form display
+                document.getElementById('selectedPlanName').textContent = name;
+                document.getElementById('selectedPlanType').textContent = type;
+                document.getElementById('selectedPlanRate').textContent = rate;
+                
+                // YEH THA MAJOR BUG - ID add karni thi is element ko
+                document.getElementById('enrollPriceUnit').textContent = `per ${unit}`;
+                
+                // Show enrollment section
+                showSection('enrollment');
+                
+                // Make sure form is visible and confirmation is hidden
+                document.getElementById('enrollment-form-view').classList.remove('hidden');
+                document.getElementById('confirmation-view').classList.add('hidden');
+                
+            } catch (error) {
+                console.error('Error selecting plan:', error);
+                alert('There was an error loading the enrollment form. Please try again.');
+            }
+        }
+
+        // Enrollment Form Handling with Formspree
+        async function handleEnrollment(e) {
+            e.preventDefault();
+            
+            const form = document.getElementById('enrollmentForm');
+            const submitBtn = document.getElementById('enrollSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Get form data
+            const formData = {
+                enrollmentType: "NEW CUSTOMER ENROLLMENT",
+                planName: currentPlan.name,
+                planType: currentPlan.type,
+                planRate: currentPlan.rate + ' per ' + (currentPlan.unit || 'kWh'),
+                firstName: form.querySelector('[name="firstName"]').value,
+                lastName: form.querySelector('[name="lastName"]').value,
+                fullName: form.querySelector('[name="firstName"]').value + ' ' + form.querySelector('[name="lastName"]').value,
+                address: form.querySelector('[name="address"]').value,
+                city: form.querySelector('[name="city"]').value,
+                zipCode: currentZip,
+                email: form.querySelector('[name="email"]').value,
+                phone: form.querySelector('[name="phone"]').value,
+                accountNumber: form.querySelector('[name="accountNumber"]').value,
+                submissionDate: new Date().toLocaleString(),
+                _subject: "New Enrollment Submission - Pulse Energy"
+            };
+            
+            // Show loading
+            submitBtn.innerHTML = 'Processing... <span class="spinner"></span>';
+            submitBtn.disabled = true;
+            
+            try {
+                // Send to Formspree
+                const response = await fetch('https://formspree.io/f/mgvnbbaw', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    // Generate confirmation number
+                    const confNum = 'PE-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                    const startDate = new Date();
+                    startDate.setDate(startDate.getDate() + 15);
+                    const dateStr = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                    
+                    // Fill confirmation details
+                    document.getElementById('confNumber').textContent = confNum;
+                    document.getElementById('confPlan').textContent = formData.planName + ' (' + formData.planType + ')';
+                    document.getElementById('confRate').textContent = formData.planRate;
+                    document.getElementById('confAddress').textContent = formData.city + ', ' + formData.zipCode;
+                    document.getElementById('confDate').textContent = dateStr;
+                    
+                    // CLEAR FORM DATA
+                    form.reset();
+                    
+                    // Hide form, show confirmation
+                    document.getElementById('enrollment-form-view').classList.add('hidden');
+                    document.getElementById('confirmation-view').classList.remove('hidden');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                console.error('Enrollment error:', error);
+                alert('There was an error submitting your enrollment. Please try again.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            
+            // Map section names to IDs
+            const sectionMap = {
+                'home': 'home-section',
+                'plans': 'plans-section',
+                'enrollment': 'enrollment-section',
+                'about': 'about-section',
+                'how-it-works': 'how-section',
+                'faqs': 'faqs-section',
+                'privacy': 'privacy-section',
+                'terms': 'terms-section'
+            };
+            
+            const targetId = sectionMap[section] || 'home-section';
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.classList.add('active');
+            } else {
+                console.error('Section not found:', section);
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function scrollToZip() {
+            showSection('home');
+            setTimeout(() => {
+                const zipInput = document.getElementById('zipInput');
+                if (zipInput) {
+                    zipInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    zipInput.focus();
+                }
+            }, 100);
+        }
+
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            document.getElementById('mobileNav').classList.add('active');
+            document.getElementById('mobileBackdrop').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('mobileBackdrop').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateMobile(section) {
+            showSection(section);
+            closeMobileMenu();
+        }
+
+        // Support Modal Functions
+        function openSupport() {
+            document.getElementById('supportModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupport() {
+            document.getElementById('supportModal').classList.remove('active');
+            document.body.style.overflow = '';
+            // Reset form after a delay
+            setTimeout(() => {
+                resetSupportForm();
+            }, 300);
+        }
+
+        function closeModalOutside(e) {
+            if (e.target === e.currentTarget) {
+                closeSupport();
+            }
+        }
+
+        function resetSupportForm() {
+            const form = document.getElementById('supportForm');
+            const formContainer = document.getElementById('supportFormContainer');
+            const successDiv = document.getElementById('supportSuccess');
+            const submitBtn = document.getElementById('supportSubmitBtn');
+            
+            if (form) form.reset();
+            if (formContainer) formContainer.style.display = 'block';
+            if (successDiv) successDiv.style.display = 'none';
+            if (submitBtn) {
+                submitBtn.innerHTML = 'Send Message';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Support Formspree AJAX Submission (No redirect)
+        if (document.getElementById('supportForm')) {
+            document.getElementById('supportForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const form = this;
+                const submitBtn = document.getElementById('supportSubmitBtn');
+                const formContainer = document.getElementById('supportFormContainer');
+                const successDiv = document.getElementById('supportSuccess');
+                
+                // Show loading state
+                submitBtn.innerHTML = 'Sending... <span class="spinner"></span>';
+                submitBtn.disabled = true;
+                
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        // Show success message
+                        formContainer.style.display = 'none';
+                        successDiv.style.display = 'block';
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                } catch (error) {
+                    alert('There was a problem sending your message. Please try again.');
+                    console.error(error);
+                    submitBtn.innerHTML = 'Send Message';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        function resetApp() {
+            currentZip = '';
+            currentPlan = null;
+            
+            // Reset enrollment view
+            const formView = document.getElementById('enrollment-form-view');
+            const confirmView = document.getElementById('confirmation-view');
+            const form = document.getElementById('enrollmentForm');
+            const submitBtn = document.getElementById('enrollSubmitBtn');
+            
+            if (formView) formView.classList.remove('hidden');
+            if (confirmView) confirmView.classList.add('hidden');
+            if (form) form.reset();
+            if (submitBtn) {
+                submitBtn.innerHTML = 'Complete Enrollment';
+                submitBtn.disabled = false;
+            }
+            
+            // Clear ZIP input
+            const zipInput = document.getElementById('zipInput');
+            if (zipInput) zipInput.value = '';
+            
+            showSection('home');
+        }
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+                if (document.getElementById('supportModal').classList.contains('active')) {
+                    closeSupport();
+                }
+            }
+        });
+
+        // Enter key support for ZIP input
+        const zipInputElement = document.getElementById('zipInput');
+        if (zipInputElement) {
+            zipInputElement.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkZipCode();
+                }
+            });
+            
+            // Allow only numbers in ZIP input
+            zipInputElement.addEventListener('input', function(e) {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        }
+    </script>
+</body>
+</html>
