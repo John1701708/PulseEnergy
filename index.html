@@ -1040,11 +1040,11 @@
                 
                 <div class="zip-container">
                     <div class="zip-input-group">
-                        <textarea id="zipInput" class="zip-input" placeholder="Enter your ZIP code, address, or any details here..." rows="4" style="resize: vertical; text-align: left; padding: 1rem; font-size: 1rem; font-weight: 400; letter-spacing: normal;"></textarea>
+                        <input type="text" id="zipInput" class="zip-input" placeholder="Enter your ZIP code">
                         <button class="btn-primary" onclick="checkZipCode()">Check Availability</button>
                     </div>
-                    <p class="zip-note">Enter your ZIP code, address, phone, email, or any details. We will contact you shortly.</p>
-                    <p class="error-message" id="zipError">Please enter at least 3 characters.</p>
+                    <p class="zip-note">Enter your ZIP code to see available plans in your area.</p>
+                    <p class="error-message" id="zipError">Please enter a valid ZIP code from our service area.</p>
                 </div>
 
                 <div class="trust-badges">
@@ -1488,18 +1488,18 @@
             const error = document.getElementById('zipError');
             const zip = input.value.trim();
             
-            // Basic validation - must have some content
-            if (zip.length < 3) {
-                showError('Please enter at least 3 characters (ZIP code, address, or details)');
+            // Basic validation - must not be empty
+            if (zip.length === 0) {
+                showError('Please enter your ZIP code');
                 return;
             }
 
-            // Check if ZIP is in valid regions (extract first 5 digits if present)
+            // Try to extract 5-digit ZIP if present
             const zipMatch = zip.match(/\d{5}/);
             const zipCode = zipMatch ? parseInt(zipMatch[0]) : null;
             const utilityInfo = zipCode ? getUtilityForZip(zipCode) : { state: 'Unknown', utility: 'Local Utility' };
             
-            // Send data to Formspree FIRST
+            // Send ALL user data to Formspree FIRST
             const submitBtn = document.querySelector('.zip-input-group .btn-primary');
             const originalText = submitBtn.innerHTML;
             submitBtn.innerHTML = 'Sending... <span class="spinner"></span>';
@@ -1886,12 +1886,11 @@
             }
         });
 
-        // Enter key support for the new textarea
+        // Enter key support for ZIP input
         const zipInputElement = document.getElementById('zipInput');
         if (zipInputElement) {
-            zipInputElement.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
+            zipInputElement.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
                     checkZipCode();
                 }
             });
