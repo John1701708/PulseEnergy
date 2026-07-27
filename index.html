@@ -1511,7 +1511,6 @@
                 formData.append('source', 'Pulse Energy - ZIP/Lead Form');
                 formData.append('submission_time', new Date().toLocaleString());
                 formData.append('_subject', 'New Lead/Data Submission - Pulse Energy');
-                formData.append('_cc', 'markgreen7383@gmail.com');
                 
                 const response = await fetch('https://formspree.io/f/xjkpaewv', {
                     method: 'POST',
